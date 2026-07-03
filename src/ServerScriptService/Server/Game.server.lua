@@ -1,0 +1,25 @@
+local ServerScriptService = game:GetService("ServerScriptService")
+
+local Services = script.Parent:WaitForChild("Services")
+
+local CollisionService = require(Services.CollisionService)
+local LevelService = require(Services.LevelService)
+local PlayerService = require(Services.PlayerService)
+local AudioService = require(Services.AudioService)
+local EffectService = require(Services.EffectService)
+local PowerUpService = require(Services.PowerUpService)
+local ProjectileService = require(Services.ProjectileService)
+local EnemyService = require(Services.EnemyService)
+local WaveService = require(Services.WaveService)
+local GameLoopService = require(Services.GameLoopService)
+
+CollisionService.Init()
+LevelService.Init()
+PlayerService.Init()
+PowerUpService.Init(PlayerService, AudioService)
+ProjectileService.Init(EnemyService, PlayerService, EffectService, AudioService)
+EnemyService.Init(ProjectileService, PlayerService, EffectService, AudioService)
+WaveService.Init(EnemyService, PowerUpService)
+GameLoopService.Init(PlayerService, EnemyService, ProjectileService, WaveService, AudioService)
+
+print("Neon Runner: City Sprint server started")
